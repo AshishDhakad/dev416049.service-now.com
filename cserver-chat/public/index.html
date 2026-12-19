@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Background Script</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+
+  <!-- ============ LEFT: script screen ============ -->
+  <main class="main">
+    <form id="loginForm" class="loginbar" autocomplete="off">
+      <button type="button" id="dotBtn" class="dot-toggle" title="Hide / show login" aria-label="Hide or show login" aria-expanded="true"></button>
+      <div class="lb-body" id="lbBody">
+        <label for="username">User name</label>
+        <span class="pw"><input id="username" type="password" maxlength="30" spellcheck="false" autocomplete="off" placeholder="enter user name"><button type="button" id="eyeBtn" class="eye" title="Show user name" aria-label="Show user name"></button></span>
+        <button type="submit" id="loginBtn" class="btn-sm">Connect</button>
+        <span id="loginMsg" class="loginmsg" role="status"></span>
+        <button type="button" id="logoutBtn" class="btn-sm logout" hidden>Log out</button>
+      </div>
+    </form>
+
+    <h1 class="warn">Running freeform script can cause system disruption or loss of data.</h1>
+    <div class="hint">CTRL/CMD SHIFT Enter to Execute | Slashcommand /bgm to open this page | Shortcut and split screen added by SN Utils | <a href="#">Old</a> |</div>
+    <h2 class="title">Run script (JavaScript executed on server)</h2>
+
+    <div class="toolbar" aria-hidden="true">
+      <span class="tb round">?</span>
+      <span class="tbgroup"><span class="tb">⚙</span></span>
+      <span class="tbgroup"><span class="tb">▢</span><span class="tb">☰</span><span class="tb">ab→</span><span class="tb">ab⇄</span></span>
+      <span class="tbgroup"><span class="tb">⌕</span><span class="tb">▾</span><span class="tb">▴</span></span>
+      <span class="tbgroup"><span class="tb">↗</span><span class="tb blue">?</span><span class="tb">✓</span></span>
+    </div>
+
+    <div class="editor">
+      <pre id="gutter" class="gutter">1</pre>
+      <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea>
+    </div>
+
+    <div class="runbar">
+      <button id="runBtn" class="run">Run Script</button>
+      <label>in scope
+        <select id="scope"><option>global</option><option>x_cserver</option><option>sn_chat</option></select>
+      </label>
+      <label>Record for rollback? <input type="checkbox" checked></label>
+      <label>Execute in sandbox? <input type="checkbox"></label>
+      <label>Execute as scriptlet? <input type="checkbox"></label>
+      <label>Cancel after 4 hours <input type="checkbox" checked></label>
+    </div>
+    <div class="instance">+ Instance Scripts</div>
+  </main>
+
+  <!-- ============ RIGHT: sidebar ============ -->
+  <aside class="side" id="side">
+    <div class="side-head">
+      <div class="brand"><b>SN Utils</b> Background Script</div>
+      <div class="seg">
+        <button id="modeTabs" class="on">▣ Tabs</button>
+        <button id="modeStacked">▤ Stacked</button>
+      </div>
+    </div>
+
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-tab="history">History <span class="badge" id="histCount">0</span></button>
+      <button class="tab" data-tab="output">Output</button>
+      <button class="tab" data-tab="records">Records</button>
+      <button class="tab" data-tab="cserver">CServer <span class="dot" id="unreadDot" hidden></span></button>
+    </nav>
+
+    <div id="toast" class="toast" role="status" hidden></div>
+
+    <section class="pane active" id="pane-history">
+      <div class="pane-title">Recent scripts (<span id="histCount2">0</span>)</div>
+      <ul id="histList" class="hist"></ul>
+      <div class="empty" id="histEmpty">No scripts yet. Run one and it shows up here.</div>
+    </section>
+
+    <section class="pane" id="pane-output">
+      <pre id="outputBox" class="outbox">Run a script to see output here.</pre>
+    </section>
+
+    <section class="pane" id="pane-records">
+      <div class="empty">No records.</div>
+    </section>
+
+    <!-- ===== CServer (chat) ===== -->
+    <section class="pane" id="pane-cserver">
+      <div class="chat-top">
+        <div class="subtabs" id="subtabs">
+          <button class="sub active" data-sub="chat">C</button>
+          <button class="sub" data-sub="images">I</button>
+          <button class="sub" data-sub="pdfs">P</button>
+        </div>
+        <button class="online" id="onlineBtn" title="Who is online" hidden><span class="live"></span><span id="onlineCount">0</span> online</button>
+      </div>
+      <div id="onlineList" class="onlinelist" hidden></div>
+
+      <div id="locked" class="locked">
+        <p><b>....</b></p>
+        <p>........</p>
+      </div>
+
+      <div id="chatView" class="chatview" hidden>
+        <div id="messages" class="messages" aria-live="polite"></div>
+        <div id="status" class="status" role="status"></div>
+        <form id="composer" class="composer" autocomplete="off">
+          <input type="file" id="fileInput" hidden>
+          <button type="button" id="attachBtn" class="icon" title="Attach any file (max 10 MB)">📎</button>
+          <input id="msgInput" type="text" maxlength="2000" placeholder="Type a message...">
+          <button type="submit" class="send">Send</button>
+        </form>
+      </div>
+
+      <div id="imagesView" class="gallery" hidden></div>
+      <div id="pdfsView" class="pdflist" hidden></div>
+    </section>
+  </aside>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

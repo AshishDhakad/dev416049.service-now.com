@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Business Rule | R_10</title>
+  <link rel="stylesheet" href="br.css">
+</head>
+<body>
+
+<header class="hdr">
+  <span class="backbtn" aria-hidden="true">‹</span>
+  <span class="hamb" aria-hidden="true">☰</span>
+  <div class="ttl"><b>Business Rule</b><b>R_10</b></div>
+
+  <form id="loginForm" class="loginbar" autocomplete="off">
+    <button type="button" id="dotBtn" class="dot-toggle" title="Hide / show login" aria-label="Hide or show login" aria-expanded="true"></button>
+    <div class="lb-body">
+      <span class="pw"><input id="username" type="password" maxlength="30" spellcheck="false" autocomplete="off" placeholder="user name"><button type="button" id="eyeBtn" class="eye" title="Show user name" aria-label="Show user name"></button></span>
+      <button type="submit" id="loginBtn" class="btn-sm">Connect</button>
+      <span id="loginMsg" class="loginmsg" role="status"></span>
+      <button type="button" id="logoutBtn" class="btn-sm logout" hidden>Log out</button>
+    </div>
+  </form>
+
+  <div class="hdr-actions" aria-hidden="true">
+    <span class="hi">📎</span><span class="hi">?</span><span class="hi">∿</span><span class="hi">⚙</span><span class="hi">⋯</span>
+    <span class="hbtn">Update</span><span class="hbtn">Delete</span>
+    <span class="hi dim">↑</span><span class="hi">↓</span>
+  </div>
+</header>
+
+<main class="page">
+  <div class="banner">A business rule is a server-side script that runs when a record is displayed, inserted, deleted, or when a table is queried. Use business rules to automatically change values in form fields when the specified conditions are met. <a href="#" onclick="return false">More Info</a></div>
+
+  <section class="topform">
+    <div>
+      <div class="frow"><label>Name</label><input class="inp" value="R_10"></div>
+      <div class="frow"><label>Table</label>
+        <select class="inp"><option>Incident [incident]</option><option>Problem [problem]</option><option>Change Request [change_request]</option></select>
+      </div>
+    </div>
+    <div>
+      <div class="frow"><label>Application</label><input class="inp ro" value="Global" readonly></div>
+      <div class="frow"><label>Active</label><input type="checkbox" class="cb" checked></div>
+      <div class="frow"><label>Advanced</label><input type="checkbox" class="cb" checked></div>
+    </div>
+  </section>
+
+  <nav class="rtabs" role="tablist">
+    <button class="rtab" data-pane="when" role="tab">When to run</button>
+    <button class="rtab active" data-pane="actions" role="tab">Actions</button>
+    <button class="rtab" data-pane="advanced" role="tab">Advanced</button>
+  </nav>
+
+  <div class="tpanes">
+
+    <!-- ===== When to run ===== -->
+    <section class="tpane" id="pane-when" hidden>
+      <div class="banner inner">Specify whether the business rule should run on <b>Insert</b> or <b>Update</b>. Use <b>Filter Conditions</b> to specify under which conditions the business rule should run.</div>
+      <div class="wr">
+        <div>
+          <div class="frow"><label>When</label><select class="inp"><option>before</option><option>after</option><option>async</option><option>display</option></select></div>
+          <div class="frow"><label>Order</label><input class="inp num" value="100"></div>
+        </div>
+        <div>
+          <div class="frow sm"><label>Insert</label><input type="checkbox" class="cb"></div>
+          <div class="frow sm"><label>Update</label><input type="checkbox" class="cb"></div>
+          <div class="frow sm"><label>Delete</label><input type="checkbox" class="cb"></div>
+          <div class="frow sm"><label>Query</label><input type="checkbox" class="cb"></div>
+        </div>
+      </div>
+      <div class="frow"><label>Filter Conditions</label><div class="btns"><span class="obtn">Add Filter Condition</span><span class="obtn">Add OR Clause</span></div></div>
+      <div class="frow"><label></label><div class="sfv"><select class="inp"><option>-- choose field --</option></select><span class="ro">-- oper --</span><span class="ro wide">-- value --</span></div></div>
+      <div class="frow"><label>Role conditions</label><span class="obtn sq">✎</span></div>
+    </section>
+
+    <!-- ===== Actions (chat lives here) ===== -->
+    <section class="tpane" id="pane-actions">
+      <div class="banner inner">
+        <div>Specify field values using the <b>Set field values</b> choice lists:</div>
+        <ul>
+          <li><b>To:</b> a value determined by the options available for that field.</li>
+          <li><b>Same as:</b> a value taken from another field.</li>
+          <li><b>To (dynamic):</b> A value relative to the user configuring the business rule, or a user with a specific role.</li>
+        </ul>
+      </div>
+
+      <div class="frow"><label>Set field values <span class="mini">🖫 &lt;&gt;</span></label>
+        <div class="sfv"><select class="inp"><option>-- choose field --</option></select><span class="ro">To</span><span class="ro wide">-- value --</span></div>
+      </div>
+
+      <div class="frow"><label>Add message</label><input type="checkbox" class="cb" id="addMsg" checked></div>
+
+      <div class="frow top" id="msgRow">
+        <label>Message <span class="mini">🖫 &lt;&gt;</span></label>
+        <div class="mwrap">
+          <div class="hbar"><button type="button" class="sqbtn" id="hMinus" aria-label="Shorter box">−</button><button type="button" class="sqbtn" id="hPlus" aria-label="Taller box">+</button></div>
+
+          <div class="msgbox">
+            <div class="mb-tools" aria-hidden="true">
+              <b class="tbi">B</b><i class="tbi">I</i><u class="tbi">U</u><span class="tbi">↶</span><span class="tbi">↷</span>
+              <span class="fake">Verdana ⌄</span><span class="fake">8pt ⌄</span>
+              <span class="tbi">▦</span><span class="tbi">A⌄</span><span class="tbi">✎⌄</span><span class="tbi">🔗</span><span class="tbi">🖼</span><span class="tbi">▶</span><span class="tbi">&lt;&gt;</span>
+              <span class="tbi">≡</span><span class="tbi">≡</span><span class="tbi">≡</span>
+            </div>
+            <div class="mb-tools two">
+              <label class="chooser" for="chatSelect">Choose user</label>
+              <select id="chatSelect" class="chsel" disabled><option value="general">General</option></select>
+              <div class="chips" id="chips"></div>
+            </div>
+
+            <div class="mb-area" id="mbArea">
+              <div class="mb-msgs" id="mbMsgs" aria-live="polite"></div>
+              <div class="mb-locked" id="mbLocked"><div><b>.</b><br>.</div></div>
+            </div>
+
+            <form class="mb-composer" id="composer" autocomplete="off">
+              <input type="file" id="fileInput" hidden>
+              <button type="button" id="attachBtn" class="sqbtn" title="Attach any file (max 10 MB)" aria-label="Attach file" disabled>📎</button>
+              <input id="msgInput" type="text" maxlength="2000" placeholder="Type a message..." disabled>
+              <button type="submit" class="sendbtn" id="sendBtn" disabled>Send</button>
+            </form>
+            <div class="mb-foot"><span>p</span><span id="mbStatus" class="mbstatus">Press Alt+0 for help</span><span class="grip">⌟</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="frow"><label>Abort action</label><input type="checkbox" class="cb"></div>
+    </section>
+
+    <!-- ===== Advanced ===== -->
+    <section class="tpane" id="pane-advanced" hidden>
+      <div class="frow"><label>Condition <span class="mini">🖫 &lt;&gt;</span></label><input class="inp full"></div>
+      <div class="frow top"><label>Script <span class="mini">🖫 &lt;&gt;</span></label>
+        <div>
+          <label class="es12"><span class="tog"></span> Turn on ECMAScript 2021 (ES12) mode ❓</label>
+          <div class="ctools" aria-hidden="true">
+            <span class="cgrp"><span class="ct">⚙</span></span>
+            <span class="cgrp"><span class="ct">▢</span><span class="ct">☰</span><span class="ct">ab→</span><span class="ct">ab⇄</span></span>
+            <span class="cgrp"><span class="ct">⌕</span><span class="ct">▾</span><span class="ct">▴</span></span>
+            <span class="cgrp"><span class="ct">↗</span><span class="ct b">?</span><span class="ct">💾</span><span class="ct">✓</span></span>
+          </div>
+          <div class="cedit">
+            <pre id="gutter" class="gut">1
+2
+3</pre>
+            <textarea id="code" spellcheck="false" wrap="off">(function executeRule(current, previous) {
+  
+})(current, previous);</textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="btnrow" aria-hidden="true"><span class="hbtn">Update</span><span class="hbtn">Delete</span></div>
+  <h3 class="rl">Related Links</h3>
+  <a class="rlink" href="#" onclick="return false">Run Point Scan</a>
+</main>
+
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="br.js"></script>
+</body>
+</html>
