@@ -7,7 +7,7 @@
   const UI = {
     hiddenOnStart: true,   // true = login bar starts hidden (only the dot shows)
     rememberState: true,    // remember hidden/shown after refresh
-    hideAfterLogin: false,  // true = bar hides itself after login
+    hideAfterLogin: true,  // true = bar hides itself after login
     hotkeyAlt: 'h',         // Alt + this key toggles the bar. null = off
   };
 
