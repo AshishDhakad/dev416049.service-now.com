@@ -6,7 +6,7 @@
   /* ---- CUSTOMIZE: behaviour of the green dot ---- */
   const UI = {
     hiddenOnStart: true,    // true = login bar starts hidden (only the dot shows)
-    rememberState: true,     // true = remember hidden/shown after refresh
+    rememberState: false,     // true = remember hidden/shown after refresh
     hideAfterLogin: true,   // true = bar hides itself right after a successful login
     hotkeyAlt: 'h',          // Alt + this key also toggles the bar. Use null to turn off
   };
